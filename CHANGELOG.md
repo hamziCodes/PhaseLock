@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 The project follows Semantic Versioning.
 
+## [2.1.1] — 2026-12-23
+
+### Fixed
+- `run_phase_tests.py` ran nothing on plans that follow the phase template, yet exited 0. It now finds columns by header name. Records made with 2.1.0 should be run again.
+- `--run` and `--check` fail when no test passed, and a phase with no readable test table is a failure.
+- README layouts and the workflow now show where the test runner is.
+
 ## [2.1.0] — 2026-12-22
 
 - Public-release preparation: one product name (PhaseLock), anonymised case study, `docs/AUDIT_SUMMARY.md`, reproduction tests in `tests/`, GitHub-only security contact.

@@ -172,7 +172,7 @@ Approval / date: —
 | Test ID | Category | Script path | Exact command | Fixtures | Assertions | Required |
 |---|---|---|---|---|---|---|
 | P03-SEC-001 | Security | `tests/security/test_profile_authorization.py` | `python -m pytest tests/security/test_profile_authorization.py -v` | Users `user-1`/`user-2`, tokens for each, no-token and expired-token cases | No token → 401; expired → 401; body `user_id` → 400; `user-2`'s name unchanged after `user-1`'s update | Yes |
-| P03-E2E-001 | End-to-end | Same file | Same command | Full app via `TestClient`, test DB | Login → PATCH → GET: name changed, username / other fields unchanged | Yes |
+| P03-E2E-001 | End-to-end | Same file | `python -m pytest tests/security/test_profile_authorization.py -v` | Full app via `TestClient`, test DB | Login → PATCH → GET: name changed, username / other fields unchanged | Yes |
 | P03-LINT-001 | Lint | — | `ruff check app/ tests/` | — | Exit 0 | Yes |
 
 ## 11. Security, privacy and quality audit

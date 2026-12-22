@@ -11,7 +11,8 @@ repository root (the plan directory's parent). Read them first.
 The record is PLAN_DIR/TEST_RUNS.md. Command output is never copied into it,
 because output can quote secrets; re-run a failing command to read it.
 A test passes when its exit code is the expected one (0, or "exit N" in the
-Expected column) and it did not report running zero tests. That does not show
+Expected column) and it did not report running zero tests. --run and --check fail if nothing passed.
+That does not show
 that the Expected text is true: a reviewer still has to judge that.
 """
 from __future__ import annotations
@@ -31,22 +32,47 @@ ZERO_TESTS = re.compile(
 PLACEHOLDER = re.compile(r"<[A-Za-z][\w -]*>")
 
 
+def cells_of(line: str) -> list[str]:
+    return [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+
+
 def tests_in(plan: Path):
-    """(id, command or None, expected) for every section 10 row."""
+    """(id, command or None, expected) for every section 10 row.
+
+    Columns are found by header name, so both `ID | Command | Expected` and the
+    phase template's `Test ID | ... | Exact command | ... | Assertions` work.
+    A phase with no readable table yields (file name, None, None).
+    """
     found = []
     for path in sorted((plan / "phases").glob("*.md")):
-        inside = False
+        inside, header, columns, before = False, [], None, len(found)
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.startswith("## "):
                 inside = bool(re.match(r"## 10\b", line))
-                continue
             if not inside or not line.startswith("|"):
+                header, columns = [], None
                 continue
-            cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
-            if len(cells) < 3 or cells[0] == "ID" or set(cells[0]) <= set("-: "):
+            cells = cells_of(line)
+            if set("".join(cells)) <= set("-: "):
+                names = [c.lower() for c in header]
+                command = next((i for i, n in enumerate(names) if n.endswith("command")), None)
+                if command is not None:
+                    expected = next((i for i, n in enumerate(names) if n.startswith("expected")), None)
+                    asserts = next((i for i, n in enumerate(names) if n == "assertions"), None)
+                    columns = command, expected, asserts
                 continue
-            command = re.fullmatch(r"`([^`]+)`", cells[1].replace("\\|", "|"))
-            found.append((cells[0], command.group(1) if command else None, cells[-1]))
+            if columns is None:
+                header = cells
+                continue
+            command, expected, asserts = (
+                cells[i] if i is not None and i < len(cells) else "" for i in columns)
+            # Assertions is prose, so it sets the exit code only when that is all it says.
+            if not expected and re.fullmatch(r"(?i)exit \d+", asserts):
+                expected = asserts
+            quoted = re.fullmatch(r"`([^`]+)`", command.replace("\\|", "|"))
+            found.append((cells[0], quoted.group(1) if quoted else None, expected))
+        if len(found) == before:
+            found.append((path.stem, None, None))
     return found
 
 
@@ -70,11 +96,13 @@ def changed_outside_plan(repo: Path, plan: Path, since: str) -> list[str] | None
 
 
 def run_one(repo: Path, command: str | None, expected: str, timeout: int):
+    if expected is None:
+        return "FAIL", "-", "no test table with a command column in section 10"
     if command is None:
         return "MANUAL", "-", "no command: a person runs this"
     if PLACEHOLDER.search(command):
         return "NOT_RUN", "-", "the command has a placeholder to fill in"
-    wanted = re.search(r"\bexit (\d+)\b", expected)
+    wanted = re.search(r"(?i)\bexit (\d+)\b", expected)
     wanted = int(wanted.group(1)) if wanted else 0
     try:
         done = subprocess.run(command, cwd=repo, shell=True, capture_output=True,
@@ -106,11 +134,15 @@ def check(repo: Path, plan: Path) -> int:
     dirty = "Working tree: clean" not in text
     for line in failures:
         print("FAIL", line)
+    passed = re.search(r"^Result: (\d+) PASS", text, re.MULTILINE)
+    nothing_ran = not passed or int(passed.group(1)) == 0
+    if nothing_ran:
+        print("FAIL the record shows no test that ran and passed")
     for path in changed:
         print("STALE changed since the run:", path)
     if dirty:
         print("STALE the run included uncommitted changes")
-    return 1 if failures or changed or dirty else 0
+    return 1 if failures or changed or dirty or nothing_ran else 0
 
 
 def main(argv=None) -> int:
@@ -167,7 +199,9 @@ def main(argv=None) -> int:
         "| ID | Command | Result | Exit | Note |\n|---|---|---|---|---|\n"
         + "\n".join(rows) + "\n", encoding="utf-8")
     print(summary)
-    return 1 if counts["FAIL"] else 0
+    if not counts["PASS"]:
+        print("FAIL no test ran and passed, so this record is not evidence")
+    return 1 if counts["FAIL"] or not counts["PASS"] else 0
 
 
 if __name__ == "__main__":
