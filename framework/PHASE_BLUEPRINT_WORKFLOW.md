@@ -838,7 +838,7 @@ Failures / remediation:
 
 A passing result is valid only for the commit and environment recorded. Relevant changes invalidate stale evidence — re-run the impacted tests and record the new run per test.
 
-Run the section 10 commands with `scripts/run_phase_tests.py <plan-dir> --run` and cite its `TEST_RUNS.md` as evidence, rather than typing results by hand. Before marking a phase `VERIFIED`, `--check` must pass, or the phase record must say which failures or later changes remain and why they do not affect it.
+Run the section 10 commands with `scripts/run_phase_tests.py <plan-dir> --run` (`.agent-governance/scripts/` in an installed project) and cite its `TEST_RUNS.md` as evidence, rather than typing results by hand. Before marking a phase `VERIFIED`, `--check` must pass, or the phase record must say which failures or later changes remain and why they do not affect it.
 
 ### 8.4 Additional registers
 

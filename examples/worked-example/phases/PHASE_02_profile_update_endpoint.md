@@ -179,7 +179,7 @@ None open.
 | Test ID | Category | Script path | Exact command | Fixtures | Assertions | Required |
 |---|---|---|---|---|---|---|
 | P02-INT-001 | Integration | `tests/integration/test_profile_update.py` | `python -m pytest tests/integration/test_profile_update.py -v` | Test DB, users `user-1`/`user-2`, token for `user-1` | Valid PATCH → 200 + updated name; fresh GET → same name; invalid name → 400 with field + rule; no token → 401 | Yes |
-| P02-INT-002 | Integration | Same file | Same command | Same fixtures | Response body matches `ProfileResponse` exactly; no extra fields | Yes |
+| P02-INT-002 | Integration | Same file | `python -m pytest tests/integration/test_profile_update.py -v` | Same fixtures | Response body matches `ProfileResponse` exactly; no extra fields | Yes |
 | P02-LINT-001 | Lint | — | `ruff check app/ tests/` | — | Exit 0 | Yes |
 | P02-TYPE-001 | Typecheck | — | `mypy app/` | — | Exit 0 | Yes |
 

@@ -5,7 +5,7 @@
 [![Framework](https://img.shields.io/badge/framework-model--agnostic-2563eb)](https://github.com/hamziCodes/PhaseLock)
 [![Workflow](https://img.shields.io/badge/workflow-phase--gated-16a34a)](https://github.com/hamziCodes/PhaseLock/blob/main/framework/PHASE_BLUEPRINT_WORKFLOW.md)
 [![State](https://img.shields.io/badge/state-disk--first-7c3aed)](https://github.com/hamziCodes/PhaseLock/blob/main/agents/UNIVERSAL_AGENT_RULE.md)
-[![Version](https://img.shields.io/badge/version-2.1.0-64748b)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.1-64748b)](CHANGELOG.md)
 
 PhaseLock turns product briefs, existing repositories and system architectures into granular, auditable, context-reset-resilient implementation programmes.
 
@@ -113,7 +113,8 @@ PhaseLock/
 ├── scripts/
 │   ├── install.py
 │   ├── validate_framework.py
-│   └── validate_plan.py
+│   ├── validate_plan.py
+│   └── run_phase_tests.py
 └── .github/
     ├── ISSUE_TEMPLATE/
     └── workflows/
@@ -171,7 +172,7 @@ your-project/
 │   │   ├── SKILL.md
 │   │   └── NEW_PROJECT_KICKOFF_PROMPT.md
 │   ├── templates/plan/
-│   └── scripts/validate_plan.py
+│   └── scripts/              # validate_plan.py, run_phase_tests.py
 ├── AGENTS.md                  # or the native instruction file for your tool
 └── ...
 ```

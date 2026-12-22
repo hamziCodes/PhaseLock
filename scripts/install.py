@@ -9,6 +9,7 @@ Copies into <target-dir>/.agent-governance/ (relative paths preserved):
     framework/PHASE_BLUEPRINT_WORKFLOW.md
     agents/UNIVERSAL_AGENT_RULE.md, agents/SKILL.md,
     agents/NEW_PROJECT_KICKOFF_PROMPT.md
+    scripts/validate_plan.py, scripts/run_phase_tests.py
     templates/plan/ (README, trackers, ADR and phase templates)
 
 With --adapter, also creates the adapter pointer for that tool only:

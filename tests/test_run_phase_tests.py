@@ -95,7 +95,7 @@ class TestRun(Case):
     def test_skip_needs_a_reason_and_is_not_a_pass(self):
         self.write([("P01-A", f"`{BAD}`", "ok")])
         code, _ = self.run_tool("--run", "--skip", "P01-A=needs a paid key")
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 1)  # nothing ran
         self.assertIn("| NOT_RUN |", self.line("P01-A"))
         self.assertIn("needs a paid key", self.line("P01-A"))
         self.assertNotEqual(self.run_tool("--run", "--skip", "P01-A")[0], 0)
