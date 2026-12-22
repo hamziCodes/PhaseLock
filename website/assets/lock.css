@@ -1,0 +1,27 @@
+/* the lock: each block is a stack of rounded layers, so every edge and corner stays soft in 3D */
+.lock { --u: min(30vw, 44svh); width: var(--u); height: calc(var(--u) * 1.3); margin-top: calc(var(--u) * 0.2); margin-bottom: calc(var(--u) * 0.07); perspective: calc(var(--u) * 4.5); position: relative; flex: none; }
+.lock::before { content: ""; position: absolute; left: -8%; right: -8%; bottom: calc(var(--u) * -0.09); height: calc(var(--u) * 0.2); background: radial-gradient(50% 50% at 50% 50%, var(--shadow-floor), var(--shadow-floor-off)); }
+.lock-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(-16deg + var(--ry, 0deg))) rotateY(calc(-22deg + var(--rx, 0deg))); transition: transform var(--dur-lock) var(--ease-out); }
+.shackle { position: absolute; left: 0; bottom: calc(var(--u) * 0.69); width: var(--u); height: calc(var(--u) * 0.667); transform-style: preserve-3d; transform-origin: 89% 100%; transform: translateY(calc(var(--u) * -0.14)) rotate(15deg); transition: transform var(--dur-lock) var(--ease-in-out); }
+.shackle svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(calc(var(--z) * var(--u) * 0.0065)); color: var(--lock-shackle-side); }
+.shackle svg:last-child { color: var(--lock-shackle); }
+.shackle .shine { color: var(--lock-shine); }
+.slab { position: absolute; left: 0; width: var(--u); height: calc(var(--u) * var(--h)); bottom: calc(var(--u) * var(--y)); transform-style: preserve-3d; --d: calc(var(--u) * 0.22); --round: calc(var(--u) * 0.05); --face: var(--lock-idle-face); --top: var(--lock-idle-top); --side: var(--lock-idle-side); --label: var(--lock-idle-label); transition: transform var(--dur-lock) var(--ease-out); }
+.slab i { position: absolute; inset: 0; border-radius: var(--round); background: var(--side) linear-gradient(var(--top), var(--top) calc(var(--round) * 0.4), transparent calc(var(--round) * 1.5)); transform: translateZ(calc(var(--d) * (var(--z) / 47 - 0.5))); transition: background-color var(--dur-lock) var(--ease-out); }
+.slab .front { position: absolute; inset: 0; border-radius: var(--round); transform: translateZ(calc(var(--d) / 2 + 0.6px)); background: var(--face) linear-gradient(165deg, var(--lock-shine), transparent 62%); color: var(--label); box-shadow: inset 0 0 0 1px var(--lock-shine); display: flex; align-items: center; justify-content: space-between; padding: 0 7%; font: 700 calc(var(--u) * 0.048)/1 var(--font-code); transition: background-color var(--dur-lock) var(--ease-out), color var(--dur-ui) var(--ease-out); }
+.s1 { --y: 0; --h: 0.27; }
+.s2 { --y: 0.31; --h: 0.17; }
+.s3 { --y: 0.52; --h: 0.17; }
+.s1 .front::before { content: ""; position: absolute; left: 50%; top: 50%; width: 11%; aspect-ratio: 1 / 1.6; translate: -50% -50%; background: var(--label); clip-path: polygon(50% 0, 71% 4%, 88% 14%, 97% 28%, 90% 46%, 68% 58%, 80% 94%, 74% 100%, 26% 100%, 20% 94%, 32% 58%, 10% 46%, 3% 28%, 12% 14%, 29% 4%); }
+.slab.is-busy { --face: var(--lock-busy-face); --top: var(--lock-busy-top); --side: var(--lock-busy-side); --label: var(--lock-busy-label); transform: translateZ(calc(var(--u) * 0.06)); }
+.slab.is-ok { --face: var(--lock-ok-face); --top: var(--lock-ok-top); --side: var(--lock-ok-side); --label: var(--lock-ok-label); }
+.slab.is-bad { --face: var(--lock-bad-face); --top: var(--lock-bad-top); --side: var(--lock-bad-side); --label: var(--lock-bad-label); }
+.lock.is-closed .shackle { transform: translateY(calc(var(--u) * 0.035)); }
+.lock.is-refused .lock-body { animation: refuse 420ms var(--ease-in-out); }
+@keyframes refuse { 20%, 60% { translate: -3% 0; } 40%, 80% { translate: 3% 0; } }
+.ticket:empty { display: none; }
+.ticket { position: absolute; left: 4%; right: 4%; bottom: 100%; margin-bottom: calc(var(--u) * -1.3); transform: translate3d(0, -30%, calc(var(--u) * 0.3)); background: var(--color-surface); color: var(--color-ink); border: var(--rule) solid var(--color-rule); box-shadow: var(--shadow-md); font: 700 calc(var(--u) * 0.042)/1.3 var(--font-code); padding: 2.5% 4%; border-radius: var(--r-md); text-align: center; transition: transform var(--dur-lock) var(--ease-out), opacity var(--dur-ui) var(--ease-out); pointer-events: none; }
+.js .ticket { opacity: 0; }
+.js .lock.has-ticket .ticket { opacity: 1; transform: translate3d(0, 30%, calc(var(--u) * 0.3)); }
+.lock-fig { display: grid; justify-items: center; gap: var(--space-lg); min-width: 0; }
+.lock-fig figcaption { font-size: var(--fs-small); color: var(--color-muted); text-align: center; }

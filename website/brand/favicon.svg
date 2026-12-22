@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="pl-favicon-title">
+  <title id="pl-favicon-title">PhaseLock</title><style>svg{color:#4fae82}</style>
+  <!-- Simplified mark for a browser tab. One solid body, one bold check
+       shackle, no band gaps: at 16px there is nothing fine enough to blur.
+       Monochrome by design: a tab icon loads with no stylesheet, so the
+       mark uses currentColor and renders as a single-colour lock. Inlined
+       in a page it takes the surrounding text colour. -->
+  <path d="M20 32 L30 14 L46 32" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14" y="30" width="36" height="26" rx="5" fill="currentColor"/>
+</svg>

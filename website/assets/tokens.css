@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+
+  /* fields: bone dominates; band and mint-wash only fade in and out of it */
+  --color-paper: #f4f6f0;
+  --color-band: #e9eee4;
+  --color-wash: #dcefe2;
+  --color-surface: #fdfefb;
+  --color-surface-2: #eef2ea;
+
+  /* text */
+  --color-ink: #0f1f19;
+  --color-ink-2: #2b4238;
+  --color-muted: #4a5f55;
+
+  /* one accent, one job: deep green is "you can act here" */
+  --color-accent: #17603d;
+  --color-accent-strong: #0f472c;
+  --color-accent-ink: #f6fbf6;
+  --color-focus: #17603d;
+  /* mint only marks what is verified or highlighted */
+  --color-mint: #7bc8a0;
+
+  --color-rule: #d2dccf;
+  --color-control: #6b8076;
+
+  /* states: tint plus readable text */
+  --color-ok-bg: #d5efdf; --color-ok: #0e5233;
+  --color-wait-bg: #fbecc2; --color-wait: #6a4a00;
+  --color-bad-bg: #fbe0d8; --color-bad: #8f2812;
+
+  /* lock: face, lit top, shaded side, label */
+  --lock-idle-face: #d4ded3; --lock-idle-top: #eef3ec; --lock-idle-side: #8fa598; --lock-idle-label: #2b4238;
+  --lock-busy-face: #f4d47e; --lock-busy-top: #fcebbb; --lock-busy-side: #bd9638; --lock-busy-label: #3f2c00;
+  --lock-ok-face: #7bc8a0; --lock-ok-top: #bce8d1; --lock-ok-side: #3a8560; --lock-ok-label: #06170f;
+  --lock-bad-face: #f09a85; --lock-bad-top: #fbc9bd; --lock-bad-side: #b04a33; --lock-bad-label: #3a0d03;
+  --lock-shackle: #2b7a53; --lock-shackle-side: #134a30; --lock-shine: rgb(255 255 255 / 0.55);
+
+  --color-glow: rgb(123 200 160 / 0.34); --color-glow-off: rgb(123 200 160 / 0);
+  --color-nav: rgb(244 246 240 / 0.99);
+  --shadow-sm: 0 1px 2px rgb(15 31 25 / 0.07), 0 2px 8px rgb(15 31 25 / 0.05);
+  --shadow-md: 0 2px 4px rgb(15 31 25 / 0.06), 0 14px 34px rgb(15 31 25 / 0.09);
+  --shadow-floor: rgb(15 31 25 / 0.2); --shadow-floor-off: rgb(15 31 25 / 0);
+
+  /* terminals: deep pine, the accent-strong family held clearly green */
+  --term-bg: #11432d; --term-bar: #175139; --term-rule: #2f6d4f;
+  --term-text: #eef8f2; --term-muted: #b6d0c2; --term-accent: #98e6bc; --term-string: #f2cf8a; --term-bad: #ffbca9;
+
+  /* adapter identity: mark colour, name colour on light fields, terminal tint */
+  --claude-mark: #d97757; --claude-name: #9c4527; --claude-bg: #241a14; --claude-bar: #33251c; --claude-accent: #eea489;
+  --codex-mark: #111614; --codex-name: #111614; --codex-bg: #121615; --codex-bar: #1f2423; --codex-accent: #f2f5f4;
+  --cursor-mark: #26251e; --cursor-name: #26251e; --cursor-bg: #1a1914; --cursor-bar: #282720; --cursor-accent: #d8d6c8;
+  --gemini-mark: #4285f4; --gemini-name: #3a5bc7; --gemini-bg: #121a30; --gemini-bar: #1c2645; --gemini-accent: #a8c7fa;
+  --gemini-gradient: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
+  --antigravity-mark: #1a73e8; --antigravity-name: #1559b7; --antigravity-bg: #0f1c26; --antigravity-bar: #192a37; --antigravity-accent: #8fc3ff;
+
+  /* radius scale */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 28px;
+
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  /* one fluid unit: whichever of width or height is tighter. The clamp ceilings sit at 4K,
+     so a large monitor gets the laptop composition scaled up, not a narrow column */
+  --m: min(1vw, 1.6svh);
+  --pad-x: clamp(var(--space-md), calc(var(--m) * 4), 200px);
+  --pad-y: clamp(var(--space-xl), calc(var(--m) * 7), 260px);
+  --gap: clamp(var(--space-md), calc(var(--m) * 3), 144px);
+  --fs-hero: clamp(2.6rem, calc(var(--m) * 9), 20rem);
+  --fs-h1: clamp(2.3rem, calc(var(--m) * 7), 15rem);
+  --fs-h2: clamp(1.9rem, calc(var(--m) * 4.6), 10rem);
+  --fs-h3: clamp(1.2rem, calc(var(--m) * 1.9), 3.6rem);
+  --fs-lead: clamp(1rem, calc(var(--m) * 1.55), 2.6rem);
+  --fs-body: clamp(0.9375rem, calc(var(--m) * 1.2), 2.1rem);
+  --fs-small: clamp(0.8125rem, calc(var(--m) * 1.05), 1.85rem);
+  --fs-code: clamp(0.75rem, calc(var(--m) * 1.02), 1.75rem);
+  --nav-h: clamp(60px, calc(var(--m) * 6.2), 180px);
+  /* a share of the screen past 1440px, ultrawide included */
+  --container: max(1360px, 92vw);
+
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --rule: 1px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 140ms; --dur-ui: 220ms; --dur-lock: 640ms;
+}

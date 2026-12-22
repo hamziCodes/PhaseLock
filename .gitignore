@@ -1,0 +1,23 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local evidence and private project state
+.local/
+private/
+secrets/
+.env
+.env.*
+!.env.example
+
+# Generated archives
+*.zip
